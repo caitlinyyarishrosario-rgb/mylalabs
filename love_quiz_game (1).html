@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caitlin's Love Program 💌</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffeaf4;
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    input, button, select {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      width: 80%;
+      font-size: 16px;
+    }
+    button {
+      background: #ff4d94;
+      color: white;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      background: #e60073;
+      transform: scale(1.05);
+    }
+    .output {
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 1.5;
+      opacity: 0;
+      transition: opacity 1s ease-in;
+    }
+    .letter {
+      margin-top: 30px;
+      font-size: 16px;
+      line-height: 1.6;
+      text-align: left;
+      background: #fff0fa;
+      padding: 20px;
+      border-radius: 15px;
+      opacity: 0;
+      transition: opacity 2s ease-in;
+    }
+    .start-button {
+      background: #ff99c8;
+      color: white;
+      font-size: 18px;
+      padding: 15px 30px;
+      border-radius: 15px;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    .start-button:hover {
+      transform: scale(1.05);
+      background: #ff4d94;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="intro">
+    <h2>💌 Caitlin's Special Love Program 💌</h2>
+    <p>Click below to start your surprise, my love! 🥰</p>
+    <button class="start-button" onclick="startQuiz()">Start 💖</button>
+  </div>
+
+  <div class="card" id="quiz" style="display:none;">
+    <div id="step1">
+      <p>What is your name?</p>
+      <input type="text" id="name">
+      <button onclick="nextStep(1)">Next</button>
+    </div>
+
+    <div id="step2" style="display:none;">
+      <p>When is your birthday?</p>
+      <input type="text" id="birthday">
+      <button onclick="nextStep(2)">Next</button>
+    </div>
+
+    <div id="step3" style="display:none;">
+      <p>Are you single or taken?</p>
+      <select id="status">
+        <option value="">--Choose one--</option>
+        <option value="single">Single</option>
+        <option value="taken">Taken</option>
+      </select>
+      <button onclick="nextStep(3)">Next</button>
+    </div>
+
+    <div id="step4" style="display:none;">
+      <p>If taken, what is their name?</p>
+      <input type="text" id="partner">
+      <button onclick="nextStep(4)">Finish</button>
+    </div>
+
+    <div id="output" class="output"></div>
+    <div id="letter" class="letter"></div>
+  </div>
+
+  <script>
+    let userName = "";
+    let birthday = "";
+    let status = "";
+    let partner = "";
+
+    function startQuiz() {
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('quiz').style.display = 'block';
+    }
+
+    function nextStep(step) {
+      if (step === 1) {
+        userName = document.getElementById('name').value;
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+      } else if (step === 2) {
+        birthday = document.getElementById('birthday').value;
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step3').style.display = 'block';
+      } else if (step === 3) {
+        status = document.getElementById('status').value;
+        if (status === "taken") {
+          document.getElementById('step3').style.display = 'none';
+          document.getElementById('step4').style.display = 'block';
+        } else {
+          endSession();
+        }
+      } else if (step === 4) {
+        partner = document.getElementById('partner').value;
+        endSession();
+      }
+    }
+
+    function endSession() {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'none';
+      document.getElementById('step3').style.display = 'none';
+      document.getElementById('step4').style.display = 'none';
+
+      let message = `Hi ${userName}! 😍<br>`;
+      message += `You were born on ${birthday} 🎂<br>`;
+      message += `You are ${status}.<br>`;
+
+      if (status === "taken") {
+        if (partner.toLowerCase() === "caitlin" || partner.toLowerCase() === "cait") {
+          message += `Hehe, so you’re taken by ${partner} ❤️ That’s me!! Yayyy 🥰<br>`;
+        } else {
+          message += `Hehe, so you’re taken by ${partner} ❤️ (but I think you meant Caitlin 😉)<br>`;
+        }
+      } else {
+        message += `Oh nooo 😢 but that just means I’ll give you a big hug 🤗<br>`;
+      }
+
+      message += `<br><strong>P.S. Caitlin Rosario loves you bery bery much! 💖</strong>`;
+
+      let outputDiv = document.getElementById('output');
+      outputDiv.innerHTML = message;
+      outputDiv.style.opacity = 1;
+
+      let loveLetter = `Dearest ${userName},<br><br>
+      I just want you to know how much I appreciate you. Every little thing you do makes my days brighter, and I’m endlessly grateful for your love, your patience, and your presence in my life. 💕<br><br>
+      Thank you for always being you—the person I can laugh with, dream with, and lean on. You are my favorite blessing, and I’ll never stop cherishing you. 🥰<br><br>
+      With all my love,<br>
+      Caitlin ❤️`;
+
+      let letterDiv = document.getElementById('letter');
+      letterDiv.innerHTML = loveLetter;
+      letterDiv.style.display = 'block';
+      setTimeout(() => { letterDiv.style.opacity = 1; }, 200);
+    }
+  </script>
+</body>
+</html>
